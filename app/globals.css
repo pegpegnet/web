@@ -211,3 +211,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Pages with the balloon are grey-blue, not space: the body behind them and the fade between pages. */
+.page-veil {
+  background: var(--color-space);
+}
+:root:has([data-balloon]) body,
+:root:has([data-balloon]) .page-veil {
+  background: #bdcad4;
+}

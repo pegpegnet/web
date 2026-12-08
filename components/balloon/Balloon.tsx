@@ -24,7 +24,7 @@ export function Balloon({ corner = false, home }: { corner?: boolean; home?: str
   const [lost, setLost] = useState(false);
   const webgl = quality && quality.tier !== 'off' && !lost;
   return (
-    <div className="fixed inset-0 overflow-hidden bg-[#bdcad4]">
+    <div data-balloon className="fixed inset-0 overflow-hidden bg-[#bdcad4]">
       {webgl && (
         <Suspense fallback={null}>
           <Scene quality={quality} corner={corner} onLost={() => setLost(true)} onTap={home ? () => router.push(home) : undefined} />

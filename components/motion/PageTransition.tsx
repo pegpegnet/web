@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { gsap } from '@/lib/gsap';
 
 /**
- * A short white fade between pages: the old page fades out, the new one fades in once rendered.
+ * A short fade between pages, in the page's background colour (app/globals.css .page-veil): the old page fades out, the new one fades in once rendered.
  * Same-page anchors, new tabs, downloads, external links and modified clicks are left alone;
  * with reduced motion navigation is immediate.
  */
@@ -45,5 +45,5 @@ export function PageTransition() {
     gsap.to(el, { autoAlpha: 0, duration: 0.3, delay: 0.05, ease: 'power1.inOut' });
   }, [pathname]);
 
-  return <div ref={veil} aria-hidden="true" className="pointer-events-none invisible fixed inset-0 z-[150] bg-space opacity-0" />;
+  return <div ref={veil} aria-hidden="true" className="page-veil pointer-events-none invisible fixed inset-0 z-[150] opacity-0" />;
 }

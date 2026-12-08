@@ -169,7 +169,10 @@ function Studio({ quality, corner, onTap }: { quality: Quality; corner: boolean;
 
   const centre = useMemo(() => new THREE.Vector3(), []);
   const placed = useMemo(() => ({ done: !corner }), [corner, sim]);
+  const frames = useRef(0);
   useFrame((state, dt) => {
+    // The canvas is opaque black until the shader has compiled and drawn: show it from the second frame.
+    if (++frames.current === 2) gl.domElement.closest<HTMLElement>('.balloon-stage')!.style.opacity = '1';
     const u = material.uniforms;
     gl.getDrawingBufferSize(u.uRes!.value);
     cam.aspect = u.uRes!.value.x / u.uRes!.value.y;
@@ -198,7 +201,7 @@ function Studio({ quality, corner, onTap }: { quality: Quality; corner: boolean;
 export default function BalloonCanvas({ quality, corner, onLost, onTap }: { quality: Quality; corner: boolean; onLost: () => void; onTap?: () => void }) {
   return (
     <Canvas
-      className="!absolute inset-0"
+      className="balloon-stage !absolute inset-0 opacity-0 transition-opacity duration-500"
       dpr={quality.dpr}
       flat
       gl={{ antialias: false, alpha: false, stencil: false, depth: false, powerPreference: 'high-performance' }}
