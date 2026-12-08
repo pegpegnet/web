@@ -80,6 +80,7 @@ const ca: Dictionary = {
     video: 'Mira el vídeo',
     next: 'Següent projecte',
     all: 'Tots els projectes',
+    more: 'Més projectes',
   },
   services: {
     title: 'Què fem',

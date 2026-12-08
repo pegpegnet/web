@@ -1,17 +1,23 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { locales, segments, isLocale, sectionFor } from '@/lib/i18n';
+import { locales, segments, isLocale, sectionFor, shortPaths } from '@/lib/i18n';
 import { getProject, image, projects, textOf } from '@/lib/projects';
 import { getDictionary } from '@/content/i18n';
 import { ProjectPage } from '@/components/project/ProjectPage';
 import { languageAlternates } from '@/lib/seo';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { BalloonProject } from '@/components/balloon/BalloonProject';
 
 export const dynamicParams = false;
 
 type Params = Promise<{ locale: string; section: string; slug: string }>;
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => projects.map((p) => ({ locale, section: segments.projects[locale], slug: p.slug })));
+  // Projects with a short English address get their English page there instead (app/(short)/).
+  return locales.flatMap((locale) =>
+    projects.filter((p) => locale !== 'en' || !shortPaths[p.slug]).map((p) => ({ locale, section: segments.projects[locale], slug: p.slug })),
+  );
 }
 
 async function resolve(params: Params) {
@@ -35,5 +41,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function Page({ params }: { params: Params }) {
   const { locale, project } = await resolve(params);
-  return <ProjectPage locale={locale} project={project} t={getDictionary(locale)} />;
+  // The projects with a short English address get the balloon in every language.
+  if (shortPaths[project.slug]) return <BalloonProject locale={locale} slug={project.slug} />;
+  const t = getDictionary(locale);
+  return (
+    <>
+      <Header locale={locale} t={t.nav} system={t.universe.back} />
+      <ProjectPage locale={locale} project={project} t={t} />
+      <Footer locale={locale} t={t} />
+    </>
+  );
 }

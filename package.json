@@ -13,6 +13,7 @@
     "start": "npx serve@14.2.4 out",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.ts",
+    "check:balloon": "node scripts/check-balloon.ts",
     "budget": "node scripts/budget.mjs"
   },
   "dependencies": {

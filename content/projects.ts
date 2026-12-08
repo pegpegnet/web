@@ -58,7 +58,7 @@ const drafts: Draft[] = [
     platforms: ['visionOS'],
     theme: { bg: '#dfe2ea', fg: '#161719', accent: '#ff3b2f' },
     cover: 'yutub-top',
-    gallery: ['yutub-screenshot', 'yutub-capture'],
+    gallery: ['yutub-screenshot'],
     links: [github('pballada/yutub')],
     repo: 'pballada/yutub',
     listed: true,
@@ -98,8 +98,9 @@ const drafts: Draft[] = [
     platforms: ['Telegram'],
     theme: { bg: '#f3dbe9', fg: '#161719', accent: '#c4268a' },
     cover: 'bot-top',
-    gallery: ['bg-bot', 'telegram-bot'],
+    gallery: [],
     links: [
+      { label: { en: 'socialpreviewbot.com', es: 'socialpreviewbot.com', ca: 'socialpreviewbot.com' }, href: 'https://socialpreviewbot.com' },
       {
         label: { en: 'Try @socialpreviewbot on Telegram', es: 'Prueba @socialpreviewbot en Telegram', ca: 'Prova @socialpreviewbot a Telegram' },
         href: 'https://t.me/socialpreviewbot',
@@ -144,7 +145,7 @@ const drafts: Draft[] = [
     platforms: ['iPhone', 'iPad'],
     theme: { bg: '#0c160d', fg: '#d9ffdc', accent: '#3dff6e' },
     cover: 'pong-top',
-    gallery: ['pong-capture', 'pong-ipad', 'pong-iphone', 'pong-box'],
+    gallery: ['pong-capture', 'pong-box'],
     links: [],
     youtube: '9_xsibeqIqM',
     listed: true,

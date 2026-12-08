@@ -4,8 +4,12 @@
  */
 export const locales = ['es', 'en', 'ca'] as const;
 export type Locale = (typeof locales)[number];
-/** The previous site served Spanish by default; the bare domain negotiates (see public/.htaccess). */
-export const defaultLocale: Locale = 'es';
+/**
+ * For browsers in none of our languages, and hreflang's x-default. There is no language switch: the
+ * bare domain picks from the browser's language (public/.htaccess), and each page's hreflang links
+ * point search engines to the others.
+ */
+export const defaultLocale: Locale = 'en';
 
 export const localeNames: Record<Locale, string> = { es: 'Español', en: 'English', ca: 'Català' };
 
@@ -22,8 +26,21 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-/** Absolute URL path, always with a trailing slash: href('en', 'projects', 'yutub') → /en/projects/yutub/ */
+/**
+ * Some projects have a short English address at the root, which replaces /en/projects/<slug>/ (the old
+ * address redirects there: see public/.htaccess). Each needs a page in app/(short)/.
+ */
+export const shortPaths: Record<string, string> = {
+  'telegram-bot-instagram-preview': 'socialpreviewbot',
+  'app-visionos-yutub': 'yutub',
+  'app-iphone-pong': 'pong-game',
+  'youtube-mix-videos': 'mixmastertube',
+};
+
+/** Absolute URL path, always with a trailing slash: href('en', 'projects', 'forest') → /en/projects/forest/ */
 export function href(locale: Locale, section?: Section, slug?: string): string {
+  const short = locale === 'en' && section === 'projects' && slug ? shortPaths[slug] : undefined;
+  if (short) return `/${short}/`;
   const parts: string[] = [locale];
   if (section) parts.push(segments[section][locale]);
   if (slug) parts.push(slug);
