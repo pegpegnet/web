@@ -58,7 +58,8 @@ function field(string $name, int $max): string
     $value = $_POST[$name] ?? '';
     if (!is_string($value)) return '';
     $value = trim($value);
-    return mb_strlen($value) <= $max ? $value : '';
+    // Up to $max characters of valid UTF-8 (PCRE, since the server's PHP has no mbstring).
+    return preg_match('/\A.{0,' . $max . '}\z/su', $value) === 1 ? $value : '';
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
