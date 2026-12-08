@@ -1,11 +1,13 @@
 <?php
 /**
- * Contact form endpoint for pegpeg.net. Receives the POST from /<locale>/<contact>/ and redirects to the
- * localized "sent" or "not sent" page.
+ * Contact form endpoint for pegpeg.net. Receives the POST from the contact page, which it redirects
+ * to the localized "sent" or "not sent" page, or from the home page's "@" form (Accept: application/json),
+ * which gets {"ok": true|false}. Messages go out through Postmark's API.
  *
  * Configuration comes from the server environment only; nothing secret lives in this repo:
- *   CONTACT_TO    address that receives the messages (required)
- *   CONTACT_FROM  sender address on the PegPeg domain (optional, defaults to CONTACT_TO)
+ *   POSTMARK_TOKEN  Postmark server API token (required)
+ *   CONTACT_TO      address that receives the messages (required)
+ *   CONTACT_FROM    sender address, verified in Postmark (optional, defaults to CONTACT_TO)
  *
  * Spam protection without third-party scripts: a hidden "website" field that people leave
  * empty, and a minimum time between page load and submit. Bots get the "sent" page so they
@@ -21,8 +23,34 @@ const RESULT_PAGES = [
 
 function finish(string $locale, bool $ok): never
 {
+    if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+        header('Content-Type: application/json');
+        header('Cache-Control: no-store');
+        echo json_encode(['ok' => $ok]);
+        exit;
+    }
     header('Location: ' . RESULT_PAGES[$locale][$ok ? 0 : 1], true, 303);
     exit;
+}
+
+/** Sends a plain-text email through Postmark; true once Postmark has accepted it. */
+function postmark(string $token, array $email): bool
+{
+    $context = stream_context_create(['http' => [
+        'method' => 'POST',
+        'header' => "Accept: application/json\r\nContent-Type: application/json\r\nX-Postmark-Server-Token: $token\r\n",
+        'content' => json_encode($email),
+        'timeout' => 10,
+        'ignore_errors' => true, // read Postmark's error body instead of failing on 4xx
+    ]]);
+    $response = @file_get_contents('https://api.postmarkapp.com/email', false, $context);
+    if ($response === false) return false;
+    $result = json_decode($response, true);
+    if (($result['ErrorCode'] ?? -1) !== 0) {
+        error_log('contact.php: Postmark ' . ($result['ErrorCode'] ?? '?') . ' ' . ($result['Message'] ?? $response));
+        return false;
+    }
+    return true;
 }
 
 function field(string $name, int $max): string
@@ -53,18 +81,16 @@ $message = field('message', 5000);
 $valid = $name !== '' && $message !== ''
     && filter_var($email, FILTER_VALIDATE_EMAIL) !== false
     && !preg_match('/[\r\n]/', $name . $email); // no header injection
+$token = getenv('POSTMARK_TOKEN') ?: '';
 $to = getenv('CONTACT_TO') ?: '';
 $from = getenv('CONTACT_FROM') ?: $to;
-if (!$valid || $to === '') finish($locale, false);
+if (!$valid || $token === '' || $to === '') finish($locale, false);
 
-$subject = '=?UTF-8?B?' . base64_encode("Contacto web: $name") . '?=';
-$body = "Nombre: $name\nEmail: $email\nIdioma: $locale\n\n$message\n";
-$headers = implode("\r\n", [
-    "From: PegPeg web <$from>",
-    "Reply-To: $email",
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-]);
-
-finish($locale, mail($to, $subject, $body, $headers));
+finish($locale, postmark($token, [
+    'From' => "PegPeg web <$from>",
+    'To' => $to,
+    'ReplyTo' => $email,
+    'Subject' => "Contacto web: $name",
+    'TextBody' => "Nombre: $name\nEmail: $email\nIdioma: $locale\n\n$message\n",
+    'MessageStream' => 'outbound',
+]));

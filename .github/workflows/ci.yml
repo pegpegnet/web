@@ -18,6 +18,7 @@ jobs:
         run: "! git grep -I -l -E \"BEGIN [A-Z ]*PRIVATE[ ]KEY\" -- ."
       - run: npm ci
       - run: npm run check:content
+      - run: npm run check:balloon
       - run: npm run build
       # After the build, so Next's generated route types are checked too
       - run: npm run typecheck

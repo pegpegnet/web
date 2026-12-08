@@ -53,6 +53,8 @@
   --font-serif: var(--font-display);
   --font-ui: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Apple's system face (San Francisco), for the balloon's project pages; elsewhere the nearest system sans. */
+  --font-apple: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   /* Fluid scale between 360 px and 1600 px */
   --text-step--1: clamp(0.84rem, 0.82rem + 0.08vw, 0.9rem);
@@ -117,11 +119,19 @@
 }
 
 /*
- * Headlines that animate in start hidden, but only once the inline script in the layout has
- * confirmed motion is allowed. If scripts never run, the failsafe there shows everything.
+ * Headlines that animate in start hidden, only with scripts on and motion allowed (KineticHeading
+ * shows them). Whatever happens, they show after 3 s.
  */
-.motion [data-reveal] {
-  visibility: hidden;
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    visibility: hidden;
+    animation: reveal-failsafe 0s 3s forwards;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
 }
 
 @keyframes hint {
@@ -156,21 +166,23 @@
     filter: none;
   }
 }
-.js [data-intro] .intro-word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.45em);
-  filter: blur(10px);
-}
-.js [data-intro] .intro-fade {
-  opacity: 0;
-  transform: translateY(10px);
-}
-.js [data-intro='play'] .intro-word {
-  animation: rise-in 1.3s var(--ease-out-expo) calc(0.25s + var(--i) * 0.08s) both;
-}
-.js [data-intro='play'] .intro-fade {
-  animation: rise-in 1.2s var(--ease-out-expo) calc(0.9s + var(--i, 0) * 0.1s) both;
+@media (scripting: enabled) {
+  [data-intro] .intro-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+  [data-intro] .intro-fade {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .js [data-intro='play'] .intro-word {
+    animation: rise-in 1.3s var(--ease-out-expo) calc(0.25s + var(--i) * 0.08s) both;
+  }
+  .js [data-intro='play'] .intro-fade {
+    animation: rise-in 1.2s var(--ease-out-expo) calc(0.9s + var(--i, 0) * 0.1s) both;
+  }
 }
 
 @utility container-page {

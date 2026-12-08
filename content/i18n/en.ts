@@ -78,6 +78,7 @@ const en = {
     video: 'Play the video',
     next: 'Next project',
     all: 'All projects',
+    more: 'More projects',
   },
   services: {
     title: 'What we do',

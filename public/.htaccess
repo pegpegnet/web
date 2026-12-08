@@ -32,14 +32,24 @@ AddType application/manifest+json webmanifest
   RewriteRule ^$ /en/ [R=302,L]
   RewriteRule ^$ /es/ [R=302,L]
 
-  # Service pages of the previous sites now live in the home page's "What we do" section
-  RewriteRule ^es/(servicios|aplicaciones-moviles|aplicaciones-web|soluciones-ia|aplicaciones-iphone-barcelona|desarrollo-aplicaciones)/?$ /es/#services [R=301,NE,L]
-  RewriteRule ^en/(services|mobile-apps|web-apps|ai-solutions|iphone-apps-spain|app-development)/?$ /en/#services [R=301,NE,L]
-  RewriteRule ^ca/(serveis|aplicacions-mobils|aplicacions-web|solucions-ia|aplicacions-iphone-barcelona|desenvolupament-aplicacions)/?$ /ca/#services [R=301,NE,L]
+  # Service pages of the previous sites: the home page in that language
+  RewriteRule ^es/(servicios|aplicaciones-moviles|aplicaciones-web|soluciones-ia|aplicaciones-iphone-barcelona|desarrollo-aplicaciones)/?$ /es/ [R=301,L]
+  RewriteRule ^en/(services|mobile-apps|web-apps|ai-solutions|iphone-apps-spain|app-development)/?$ /en/ [R=301,L]
+  RewriteRule ^ca/(serveis|aplicacions-mobils|aplicacions-web|solucions-ia|aplicacions-iphone-barcelona|desenvolupament-aplicacions)/?$ /ca/ [R=301,L]
   # The glossary is gone
   RewriteRule ^(es|en|ca)/(glosario|glossary|glossari)/?$ /$1/ [R=301,L]
-  # Entry points of the original PHP site
-  RewriteRule ^(index|proyectos|servicios|glosario|contacto|detalle|mobile-apps|web-apps|ai-solutions)\.php$ /es/ [R=301,L]
+  # Entry points of the original PHP site, in their language (?l=en, ?l=ca; Spanish by default)
+  RewriteCond %{QUERY_STRING} (^|&)l=(en|ca)(&|$)
+  RewriteRule ^(index|proyectos|servicios|glosario|contacto|detalle|mobile-apps|web-apps|ai-solutions)\.php$ /%2/? [R=301,L]
+  RewriteRule ^(index|proyectos|servicios|glosario|contacto|detalle|mobile-apps|web-apps|ai-solutions)\.php$ /es/? [R=301,L]
+  # The agents file at its usual addresses (public/llms.txt)
+  RewriteRule ^(agents|AGENTS)(\.md|\.txt)?$ /llms.txt [R=301,L]
+
+  # Projects with a short English address (lib/i18n.ts shortPaths): the old English pages move there.
+  RewriteRule ^en/projects/telegram-bot-instagram-preview/?$ /socialpreviewbot/ [R=301,L]
+  RewriteRule ^en/projects/app-visionos-yutub/?$ /yutub/ [R=301,L]
+  RewriteRule ^en/projects/app-iphone-pong/?$ /pong-game/ [R=301,L]
+  RewriteRule ^en/projects/youtube-mix-videos/?$ /mixmastertube/ [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

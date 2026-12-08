@@ -5,7 +5,7 @@ import { getDictionary } from '@/content/i18n';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
-/** Every page except the home page, which is the universe itself, has the header and footer. */
+/** The section pages have the header and footer (project pages add their own: app/[locale]/[section]/[slug]/). */
 export default async function SiteLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

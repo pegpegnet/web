@@ -80,6 +80,7 @@ const es: Dictionary = {
     video: 'Ver el vídeo',
     next: 'Siguiente proyecto',
     all: 'Todos los proyectos',
+    more: 'Más proyectos',
   },
   services: {
     title: 'Qué hacemos',
