@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { href, localeNames, locales, segments, shortPaths, type Locale } from '@/lib/i18n';
+import { href, segments, shortPaths, type Locale } from '@/lib/i18n';
 import { getProject, textOf } from '@/lib/projects';
 
 /** The projects with a short address, by name, for menus and "more" lists. */
@@ -24,27 +24,5 @@ export function ProjectsMenu({ locale }: { locale: Locale }) {
         ))}
       </ul>
     </details>
-  );
-}
-
-/** es · en · ca, as on the old site: each to this same page in that language. */
-export function Languages({ locale, links, className = '' }: { locale: Locale; links: Record<Locale, string>; className?: string }) {
-  return (
-    <ul aria-label="Language" className={`flex gap-3 font-ui text-[13px] leading-[18px] ${className}`}>
-      {locales.map((l) => (
-        <li key={l}>
-          <a
-            href={links[l]}
-            hrefLang={l}
-            lang={l}
-            aria-label={localeNames[l]}
-            aria-current={l === locale ? 'true' : undefined}
-            className="text-[#1d5f94]/60 no-underline hover:text-[#0f3a5f] aria-[current=true]:text-[#0f2d4a]"
-          >
-            {l}
-          </a>
-        </li>
-      ))}
-    </ul>
   );
 }

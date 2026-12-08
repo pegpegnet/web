@@ -25,12 +25,12 @@ AddType application/manifest+json webmanifest
   RewriteRule (^|/)\. - [F]
   RewriteRule ^apns(/|$) - [F]
 
-  # The bare domain: the visitor's language if we have it, Spanish otherwise
+  # The bare domain: the browser's language if we have it, English otherwise (lib/i18n.ts defaultLocale)
   RewriteCond %{HTTP:Accept-Language} ^ca [NC]
   RewriteRule ^$ /ca/ [R=302,L]
-  RewriteCond %{HTTP:Accept-Language} ^en [NC]
-  RewriteRule ^$ /en/ [R=302,L]
+  RewriteCond %{HTTP:Accept-Language} ^es [NC]
   RewriteRule ^$ /es/ [R=302,L]
+  RewriteRule ^$ /en/ [R=302,L]
 
   # Service pages of the previous sites: the home page in that language
   RewriteRule ^es/(servicios|aplicaciones-moviles|aplicaciones-web|soluciones-ia|aplicaciones-iphone-barcelona|desarrollo-aplicaciones)/?$ /es/ [R=301,L]

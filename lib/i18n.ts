@@ -4,8 +4,12 @@
  */
 export const locales = ['es', 'en', 'ca'] as const;
 export type Locale = (typeof locales)[number];
-/** The previous site served Spanish by default; the bare domain negotiates (see public/.htaccess). */
-export const defaultLocale: Locale = 'es';
+/**
+ * For browsers in none of our languages, and hreflang's x-default. There is no language switch: the
+ * bare domain picks from the browser's language (public/.htaccess), and each page's hreflang links
+ * point search engines to the others.
+ */
+export const defaultLocale: Locale = 'en';
 
 export const localeNames: Record<Locale, string> = { es: 'Español', en: 'English', ca: 'Català' };
 

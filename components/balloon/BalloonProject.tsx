@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { RevealImage } from '@/components/project/RevealImage';
 import { VideoFacade } from '@/components/project/VideoFacade';
-import { alternates, href, type Locale } from '@/lib/i18n';
+import { href, type Locale } from '@/lib/i18n';
 import { getProject, image, textOf } from '@/lib/projects';
 import { languageAlternates } from '@/lib/seo';
 import { getDictionary } from '@/content/i18n';
 import { Balloon } from './Balloon';
-import { Languages, shortProjects } from './ProjectsMenu';
+import { shortProjects } from './ProjectsMenu';
 
 const label = 'text-[12px] font-medium uppercase tracking-[0.08em] text-[#14263a]/55';
 const heading = 'font-apple font-semibold tracking-[-0.02em] text-[#0f2d4a]';
@@ -46,8 +46,6 @@ export function BalloonProject({ locale, slug }: { locale: Locale; slug: string 
   return (
     <>
       <Balloon corner home={href(locale)} />
-      {/* Where the home page has it; a backing so the text scrolling under it doesn't show through. */}
-      <Languages locale={locale} links={alternates('projects', slug)} className="fixed top-5 right-3 z-10 rounded-full bg-[#bdcad4]/85 px-3 py-1" />
       <main id="main" className="pointer-events-none relative font-apple text-[#14263a] px-6 pt-[42svh] pb-24 md:pt-20 md:pr-[6vw] md:pl-[36vw] lg:pl-[30vw]">
         <div className="pointer-events-auto max-w-[46rem]">
           <h1 className={`text-[clamp(2.75rem,1.8rem+3.5vw,5rem)] leading-[1.05] ${heading}`}>{text.name}</h1>
